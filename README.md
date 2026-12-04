@@ -17,7 +17,7 @@ Previously contributed to ChainIDE and Alibaba's merchant workbench.
 ## Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WKlili/WKlili/output/github-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/WKlili/WKlili/output/github-snake.svg">
-  <img alt="Animated snake traversing my GitHub contribution graph" src="https://raw.githubusercontent.com/WKlili/WKlili/output/github-snake.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WKlili/WKlili/output/contribution-skyline-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/WKlili/WKlili/output/contribution-skyline.svg">
+  <img alt="Isometric skyline of my GitHub contribution calendar" src="https://raw.githubusercontent.com/WKlili/WKlili/output/contribution-skyline.svg">
 </picture>
