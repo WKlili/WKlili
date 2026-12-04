@@ -13,3 +13,11 @@ I work on developer tools, full-stack systems, and applied AI — from browser-b
 - **Engineering systems:** TypeScript, Node.js, Rust, build and release tooling.
 
 Previously contributed to ChainIDE and Alibaba's merchant workbench.
+
+## Activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WKlili/WKlili/output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/WKlili/WKlili/output/github-snake.svg">
+  <img alt="Animated snake traversing my GitHub contribution graph" src="https://raw.githubusercontent.com/WKlili/WKlili/output/github-snake.svg">
+</picture>
