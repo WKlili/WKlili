@@ -1,4 +1,4 @@
-name: Contribution snake
+name: Contribution skyline
 
 on:
   schedule:
@@ -7,12 +7,14 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/contribution-snake.yml'
+      - '.github/workflows/contribution-skyline.yml'
+      - 'scripts/contribution-skyline*.mjs'
+      - 'README.md'
 
 permissions: {}
 
 concurrency:
-  group: contribution-snake
+  group: contribution-skyline
   cancel-in-progress: false
 
 jobs:
@@ -21,18 +23,29 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Generate light and dark SVGs
-        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+      - name: Check out skyline renderer
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg?palette=github-light&color_snake=#895186
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#d8a0d2
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+
+      - name: Test SVG renderer
+        run: node --test scripts/contribution-skyline.test.mjs
+
+      - name: Generate contribution skyline
+        run: node scripts/contribution-skyline.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_USER: ${{ github.repository_owner }}
 
       - name: Store generated SVGs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: contribution-snake
+          name: contribution-skyline
           path: dist/*.svg
           if-no-files-found: error
           retention-days: 1
@@ -49,8 +62,8 @@ jobs:
       - name: Download generated SVGs
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: contribution-snake
-          path: ${{ runner.temp }}/contribution-snake
+          name: contribution-skyline
+          path: ${{ runner.temp }}/contribution-skyline
 
       - name: Publish to the animation branch
         shell: bash
@@ -58,6 +71,10 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          clean_legacy=false
+          if grep -q 'contribution-skyline.svg' README.md; then
+            clean_legacy=true
+          fi
 
           if git ls-remote --exit-code --heads origin refs/heads/output >/dev/null; then
             git fetch origin refs/heads/output:refs/remotes/origin/output
@@ -66,14 +83,17 @@ jobs:
             git switch --orphan output
           fi
 
-          cp "$RUNNER_TEMP/contribution-snake/github-snake.svg" .
-          cp "$RUNNER_TEMP/contribution-snake/github-snake-dark.svg" .
-          git add github-snake.svg github-snake-dark.svg
+          cp "$RUNNER_TEMP/contribution-skyline/contribution-skyline.svg" .
+          cp "$RUNNER_TEMP/contribution-skyline/contribution-skyline-dark.svg" .
+          git add contribution-skyline.svg contribution-skyline-dark.svg
+          if [ "$clean_legacy" = true ]; then
+            git rm --ignore-unmatch github-snake.svg github-snake-dark.svg
+          fi
 
           if git diff --cached --quiet; then
             echo "Animation unchanged."
             exit 0
           fi
 
-          git commit -m 'Update contribution animation'
+          git commit -m 'Update contribution skyline'
           git push origin HEAD:output
