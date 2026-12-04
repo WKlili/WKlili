@@ -9,5 +9,6 @@
 <p align="center">
   <a href="https://wklili.github.io/nemo-portfolio/">about.txt</a> ·
   <a href="https://wklili.github.io/nemo-portfolio/posts/">posts/</a> ·
-  <a href="https://wklili.github.io/nemo-portfolio/misc/">misc/</a>
+  <a href="https://wklili.github.io/nemo-portfolio/misc/">misc/</a> ·
+  <a href="https://x.com/MoganAcid">x</a>
 </p>
